@@ -11,7 +11,12 @@ const quizSlice = createSlice({
     score: 0,
   },
   reducers: {
-
+    answerQuestion: (state, action) => {
+        if (state.questions[state.currentQuestionIndex].answer === action.payload) {
+            state.score += 1;
+        }
+        state.currentQuestionIndex += 1;
+    }
   },
 });
 
@@ -24,4 +29,5 @@ const store = configureStore({
   },
 });
 
+export const {answerQuestion, resetQuiz} = quizSlice.actions;
 export default store;

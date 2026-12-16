@@ -1,3 +1,4 @@
+import { current } from '@reduxjs/toolkit';
 import React from 'react';
 import { View, Text, StyleSheet } from 'react-native';
 import { useSelector } from 'react-redux';
@@ -8,8 +9,10 @@ const QuizDetails = () => {
   return (
     <View style={styles.detailsContainer}>
       <Text style={styles.detailsText} testID='currentQuestion'>
+        Question {currentQuestionIndex + 1} of {questions.length}
       </Text>
       <Text style={styles.detailsText} testID='totalCurrentQuestion'>
+        Total Questions: {questions.length}
       </Text>
     </View>
   );
